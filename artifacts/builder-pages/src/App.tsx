@@ -51,7 +51,7 @@ const REPOS = [
   { name: "Fintech-Style-R", time: "1 day ago" },
 ];
 
-// ─── Icons / Logos ────────────────────────────────────────────────────────────
+// --- Icons / Logos ------------------------------------------------------------
 
 function ReplitLogo({ size = 20 }: { size?: number }) {
   return (
@@ -90,7 +90,7 @@ function FigmaLogo({ size = 28 }: { size?: number }) {
   );
 }
 
-// ─── Shared atoms ─────────────────────────────────────────────────────────────
+// --- Shared atoms -------------------------------------------------------------
 
 function UserAvatar({ letter = "L", bg = "#e83e8c", size = 6 }: { letter?: string; bg?: string; size?: number }) {
   const px = size * 4;
@@ -180,7 +180,7 @@ function WhatWeImportItem({ icon: Icon, label, badge }: { icon: React.ElementTyp
   );
 }
 
-// ─── Sidebar ──────────────────────────────────────────────────────────────────
+// --- Sidebar ------------------------------------------------------------------
 
 function Sidebar({ onNavigate }: { onNavigate: (s: Screen) => void }) {
   return (
@@ -260,7 +260,7 @@ function Sidebar({ onNavigate }: { onNavigate: (s: Screen) => void }) {
           <span>Install Replit on</span>
           <Monitor size={11} />
           <Monitor size={11} />
-          <span>•</span>
+          <span>*</span>
           <span>Changelog</span>
         </div>
       </div>
@@ -268,7 +268,7 @@ function Sidebar({ onNavigate }: { onNavigate: (s: Screen) => void }) {
   );
 }
 
-// ─── Import Sources grid ──────────────────────────────────────────────────────
+// --- Import Sources grid ------------------------------------------------------
 
 function ImportSourcesPage({ onNavigate }: { onNavigate: (s: Screen) => void }) {
   const sources = [
@@ -329,7 +329,7 @@ function ImportSourcesPage({ onNavigate }: { onNavigate: (s: Screen) => void }) 
       onClick: () => onNavigate("import-zip"),
     },
     {
-      id: "empty", icon: <div className="w-6 h-6 rounded border border-gray-300 flex items-center justify-center"><span className="text-gray-400 text-xs">∅</span></div>,
+      id: "empty", icon: <div className="w-6 h-6 rounded border border-gray-300 flex items-center justify-center"><span className="text-gray-400 text-xs">O</span></div>,
       label: "Empty", desc: "Start from a completely empty project without Agent setup or scaffolding.", badge: null,
       onClick: () => onNavigate("import-empty"),
     },
@@ -360,7 +360,7 @@ function ImportSourcesPage({ onNavigate }: { onNavigate: (s: Screen) => void }) 
   );
 }
 
-// ─── Info Sidebar variants ────────────────────────────────────────────────────
+// --- Info Sidebar variants ----------------------------------------------------
 
 function InfoSidebarGitHub() {
   return (
@@ -415,7 +415,7 @@ function InfoSidebarLovable() {
           "Copy the export prompt below.",
           "Paste it into Lovable's chat so it builds you a Replit-ready zip.",
           "Download the zip from Lovable.",
-          "Drop the zip on the upload area here — Replit will import your app.",
+          "Drop the zip on the upload area here -- Replit will import your app.",
           "Copy export prompt",
         ].map((step, i) => (
           <li key={i} className="flex gap-1.5">
@@ -429,7 +429,7 @@ function InfoSidebarLovable() {
         <p className="text-xs font-semibold text-gray-700 mb-2">What we'll import:</p>
         <div className="space-y-1.5">
           <WhatWeImportItem icon={Code} label="Code" />
-          <WhatWeImportItem icon={Globe} label="Design and styles" badge="β" />
+          <WhatWeImportItem icon={Globe} label="Design and styles" badge="b" />
           <WhatWeImportItem icon={ArrowRight} label="Routes" />
           <WhatWeImportItem icon={Server} label="Backend functionality" />
           <WhatWeImportItem icon={Database} label="Database schema" />
@@ -530,9 +530,9 @@ function InfoSidebarSpreadsheet() {
       <div className="mt-2">
         <p className="text-xs font-semibold text-gray-700 mb-2">What to expect:</p>
         <div className="space-y-1.5 text-xs text-gray-500">
-          <p>• Agent reads your spreadsheet structure and data</p>
-          <p>• Builds a full stack app with a database seeded from your data</p>
-          <p>• Creates a UI to view, search, and manage your records</p>
+          <p>* Agent reads your spreadsheet structure and data</p>
+          <p>* Builds a full stack app with a database seeded from your data</p>
+          <p>* Creates a UI to view, search, and manage your records</p>
         </div>
       </div>
       <SidebarDocsButton />
@@ -590,7 +590,7 @@ function InfoSidebarEmpty() {
   );
 }
 
-// ─── GitHub screens ───────────────────────────────────────────────────────────
+// --- GitHub screens -----------------------------------------------------------
 
 function ImportGitHubUnauthed({ onNavigate, onBack }: { onNavigate: (s: Screen | "connect-github-modal") => void; onBack: () => void }) {
   return (
@@ -667,7 +667,7 @@ function ImportGitHubAuthed({ onBack }: { onBack: () => void }) {
             ))}
           </div>
           <OwnerRow importLabel="+ Import from GitHub" />
-          <p className="text-xs text-gray-400 mt-2">Missing a repository? <a href="#" className="text-blue-500 hover:underline">See docs for Help ↗</a></p>
+          <p className="text-xs text-gray-400 mt-2">Missing a repository? <a href="#" className="text-blue-500 hover:underline">See docs for Help </a></p>
         </div>
       </div>
       <InfoSidebarGitHub />
@@ -675,7 +675,7 @@ function ImportGitHubAuthed({ onBack }: { onBack: () => void }) {
   );
 }
 
-// ─── Bitbucket ────────────────────────────────────────────────────────────────
+// --- Bitbucket ----------------------------------------------------------------
 
 function ImportBitbucket({ onBack }: { onBack: () => void }) {
   return (
@@ -715,7 +715,7 @@ function ImportBitbucket({ onBack }: { onBack: () => void }) {
   );
 }
 
-// ─── Figma ────────────────────────────────────────────────────────────────────
+// --- Figma --------------------------------------------------------------------
 
 function ImportFigma({ onBack }: { onBack: () => void }) {
   return (
@@ -748,7 +748,7 @@ function ImportFigma({ onBack }: { onBack: () => void }) {
   );
 }
 
-// ─── Lovable ──────────────────────────────────────────────────────────────────
+// --- Lovable ------------------------------------------------------------------
 
 function ImportLovable({ onBack }: { onBack: () => void }) {
   const [tab, setTab] = useState<"zip" | "github">("zip");
@@ -808,7 +808,7 @@ function ImportLovable({ onBack }: { onBack: () => void }) {
   );
 }
 
-// ─── GitHub repo section (shared by Bolt / Base44 / Vercel) ──────────────────
+// --- GitHub repo section (shared by Bolt / Base44 / Vercel) ------------------
 
 function GitHubRepoSection() {
   return (
@@ -839,7 +839,7 @@ function GitHubRepoSection() {
   );
 }
 
-// ─── Bolt ─────────────────────────────────────────────────────────────────────
+// --- Bolt ---------------------------------------------------------------------
 
 function ImportBolt({ onBack }: { onBack: () => void }) {
   return (
@@ -851,7 +851,7 @@ function ImportBolt({ onBack }: { onBack: () => void }) {
         <div className="max-w-2xl bg-white rounded-lg border border-gray-200 p-6">
           <GitHubRepoSection />
           <OwnerRow importLabel="Import from Bolt" />
-          <p className="text-xs text-gray-400 mt-2">Missing a repository? <a href="#" className="text-blue-500 hover:underline">See docs for Help ↗</a></p>
+          <p className="text-xs text-gray-400 mt-2">Missing a repository? <a href="#" className="text-blue-500 hover:underline">See docs for Help </a></p>
         </div>
       </div>
       <InfoSidebarBolt />
@@ -859,7 +859,7 @@ function ImportBolt({ onBack }: { onBack: () => void }) {
   );
 }
 
-// ─── Base44 ───────────────────────────────────────────────────────────────────
+// --- Base44 -------------------------------------------------------------------
 
 function ImportBase44({ onBack }: { onBack: () => void }) {
   return (
@@ -871,7 +871,7 @@ function ImportBase44({ onBack }: { onBack: () => void }) {
         <div className="max-w-2xl bg-white rounded-lg border border-gray-200 p-6">
           <GitHubRepoSection />
           <OwnerRow importLabel="Import from Base44" />
-          <p className="text-xs text-gray-400 mt-2">Missing a repository? <a href="#" className="text-blue-500 hover:underline">See docs for Help ↗</a></p>
+          <p className="text-xs text-gray-400 mt-2">Missing a repository? <a href="#" className="text-blue-500 hover:underline">See docs for Help </a></p>
         </div>
       </div>
       <InfoSidebarBase44 />
@@ -879,7 +879,7 @@ function ImportBase44({ onBack }: { onBack: () => void }) {
   );
 }
 
-// ─── Vercel ───────────────────────────────────────────────────────────────────
+// --- Vercel -------------------------------------------------------------------
 
 function ImportVercel({ onBack }: { onBack: () => void }) {
   return (
@@ -891,7 +891,7 @@ function ImportVercel({ onBack }: { onBack: () => void }) {
         <div className="max-w-2xl bg-white rounded-lg border border-gray-200 p-6">
           <GitHubRepoSection />
           <OwnerRow importLabel="Import from Vercel" />
-          <p className="text-xs text-gray-400 mt-2">Missing a repository? <a href="#" className="text-blue-500 hover:underline">See docs for Help ↗</a></p>
+          <p className="text-xs text-gray-400 mt-2">Missing a repository? <a href="#" className="text-blue-500 hover:underline">See docs for Help </a></p>
         </div>
       </div>
       <InfoSidebarVercel />
@@ -899,7 +899,7 @@ function ImportVercel({ onBack }: { onBack: () => void }) {
   );
 }
 
-// ─── Spreadsheet ──────────────────────────────────────────────────────────────
+// --- Spreadsheet --------------------------------------------------------------
 
 function ImportSpreadsheet({ onBack }: { onBack: () => void }) {
   return (
@@ -935,7 +935,7 @@ function ImportSpreadsheet({ onBack }: { onBack: () => void }) {
   );
 }
 
-// ─── Zip ──────────────────────────────────────────────────────────────────────
+// --- Zip ----------------------------------------------------------------------
 
 function ImportZip({ onBack }: { onBack: () => void }) {
   return (
@@ -962,7 +962,7 @@ function ImportZip({ onBack }: { onBack: () => void }) {
   );
 }
 
-// ─── Empty ────────────────────────────────────────────────────────────────────
+// --- Empty --------------------------------------------------------------------
 
 function ImportEmpty({ onBack }: { onBack: () => void }) {
   return (
@@ -983,7 +983,7 @@ function ImportEmpty({ onBack }: { onBack: () => void }) {
               "Best for power users who want to configure everything manually",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2 text-xs text-gray-500">
-                <span className="text-gray-300 mt-0.5">•</span>
+                <span className="text-gray-300 mt-0.5">*</span>
                 {item}
               </li>
             ))}
@@ -999,7 +999,7 @@ function ImportEmpty({ onBack }: { onBack: () => void }) {
   );
 }
 
-// ─── Modals ───────────────────────────────────────────────────────────────────
+// --- Modals -------------------------------------------------------------------
 
 function ConnectGitHubModal({ onContinue, onClose }: { onContinue: () => void; onClose: () => void }) {
   return (
@@ -1008,7 +1008,7 @@ function ConnectGitHubModal({ onContinue, onClose }: { onContinue: () => void; o
         <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><X size={18} /></button>
         <div className="flex items-center justify-center gap-3 mb-5">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "#F26207" }}><ReplitLogo size={26} /></div>
-          <span className="text-gray-400 text-lg font-light">–</span>
+          <span className="text-gray-400 text-lg font-light">-</span>
           <div className="w-10 h-10 rounded-xl bg-black flex items-center justify-center"><GitHubLogo size={24} /></div>
         </div>
         <h2 className="text-lg font-bold text-gray-900 text-center mb-6">Connect GitHub</h2>
@@ -1054,13 +1054,13 @@ function ConnectingModal({ onClose, onFinish }: { onClose: () => void; onFinish:
         <p className="text-sm text-gray-600 text-center leading-relaxed">
           A new window should have opened for <strong>GitHub</strong>. Please complete the authorization there.
         </p>
-        <button onClick={onFinish} className="mt-8 text-xs text-blue-500 hover:underline">(Demo: simulate success →)</button>
+        <button onClick={onFinish} className="mt-8 text-xs text-blue-500 hover:underline">(Demo: simulate success)</button>
       </div>
     </div>
   );
 }
 
-// ─── Root ─────────────────────────────────────────────────────────────────────
+// --- Root ---------------------------------------------------------------------
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("import-sources");
