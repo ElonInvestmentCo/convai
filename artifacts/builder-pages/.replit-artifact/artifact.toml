@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Builder New Pages"
+version = "1.0.0"
+id = "artifacts/builder-pages"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25565
+
+[services.development]
+run = "pnpm --filter @workspace/builder-pages run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/builder-pages", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/builder-pages/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25565"
+BASE_PATH = "/"
