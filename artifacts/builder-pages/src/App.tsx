@@ -339,10 +339,10 @@ function ImportSourcesPage({ onNavigate }: { onNavigate: (s: Screen) => void }) 
     <div className="flex-1 overflow-y-auto p-8" style={{ background: "#f5f5f5" }}>
       <h1 className="text-2xl font-semibold text-gray-900 mb-1">Import to Replit</h1>
       <p className="text-sm text-gray-500 mb-6">Migrate data, code, and designs from other apps into Replit</p>
-      <div className="grid grid-cols-2 gap-3 max-w-3xl">
+      <div className="grid grid-cols-2 gap-3">
         {sources.map((src) => (
-          <button key={src.id} onClick={src.onClick} className="flex items-start gap-3 p-4 bg-white rounded-lg border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all text-left group">
-            <div className="flex-shrink-0 mt-0.5">{src.icon}</div>
+          <button key={src.id} onClick={src.onClick} className="flex items-center gap-3 p-4 bg-white rounded-lg border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all text-left group">
+            <div className="flex-shrink-0">{src.icon}</div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
                 <span className="text-sm font-medium text-gray-900">{src.label}</span>
@@ -352,7 +352,7 @@ function ImportSourcesPage({ onNavigate }: { onNavigate: (s: Screen) => void }) 
               </div>
               <p className="text-xs text-gray-500 leading-relaxed">{src.desc}</p>
             </div>
-            <ChevronRight size={16} className="text-gray-400 group-hover:text-gray-600 flex-shrink-0 mt-1" />
+            <ChevronRight size={16} className="text-gray-400 group-hover:text-gray-600 flex-shrink-0" />
           </button>
         ))}
       </div>
