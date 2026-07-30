@@ -184,8 +184,8 @@ function WhatWeImportItem({ icon: Icon, label, badge }: { icon: React.ElementTyp
 
 function Sidebar({ onNavigate }: { onNavigate: (s: Screen) => void }) {
   return (
-    <aside className="w-[210px] min-w-[210px] flex flex-col h-full overflow-y-auto" style={{ background: "#0e1117", color: "#c9d1d9" }}>
-      <div className="flex items-center gap-2 px-3 py-3 border-b border-white/10">
+    <aside className="w-[240px] min-w-[240px] flex flex-col h-full overflow-y-auto" style={{ background: "#0e1117", color: "#c9d1d9" }}>
+      <div className="flex items-center gap-2 px-3 py-1 border-b border-white/10">
         <UserAvatar size={6} />
         <span className="text-sm font-medium text-white/90 truncate">Lucyaiswap's Workspace</span>
         <ChevronRight size={14} className="text-white/50 flex-shrink-0 rotate-90" />
